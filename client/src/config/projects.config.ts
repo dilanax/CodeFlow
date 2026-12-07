@@ -6,6 +6,7 @@ export interface ProjectItem {
   summary: string;
   deliverables: string[];
   accentColor: string;
+  image: string;
   publiclyVerified: boolean;
 }
 
@@ -19,6 +20,7 @@ export const projectsConfig: ProjectItem[] = [
       'High-speed point-of-sale, barcode billing, real-time stock tracking, and multi-branch inventory management built for retail operations.',
     deliverables: ['POS Terminal UI', 'Inventory Engine', 'Sales Analytics'],
     accentColor: '#1A2FFB',
+    image: '/projects/pos-retail.jpg',
     publiclyVerified: true,
   },
   {
@@ -30,6 +32,7 @@ export const projectsConfig: ProjectItem[] = [
       'End-to-end event discovery, QR-code ticket generation, seat selection, and instant payment verification for live events.',
     deliverables: ['Booking Flow', 'QR Validation', 'Organizer Dashboard'],
     accentColor: '#101014',
+    image: '/projects/ticketing.jpg',
     publiclyVerified: true,
   },
   {
@@ -41,6 +44,7 @@ export const projectsConfig: ProjectItem[] = [
       'Intelligent crop diagnostics and localized advisory assistant helping growers make data-driven decisions.',
     deliverables: ['AI Assistant', 'Field Analytics', 'Mobile-First Web'],
     accentColor: '#1A2FFB',
+    image: '/projects/agriculture-ai.jpg',
     publiclyVerified: true,
   },
   {
@@ -52,6 +56,7 @@ export const projectsConfig: ProjectItem[] = [
       'Conversion-focused online storefront with streamlined checkout, order tracking, and automated inventory sync.',
     deliverables: ['Storefront UX', 'Payment Gateway', 'Admin Portal'],
     accentColor: '#626675',
+    image: '/projects/ecommerce.jpg',
     publiclyVerified: true,
   },
 ];

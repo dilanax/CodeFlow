@@ -35,14 +35,20 @@ export function ProjectShowcase() {
               }`}
             >
               <div
-                className="h-56 sm:h-64 p-6 flex flex-col justify-between relative overflow-hidden"
+                className="aspect-[4/3] w-full p-6 flex flex-col justify-between relative overflow-hidden"
                 style={{ backgroundColor: project.accentColor }}
               >
-                <div className="flex items-center justify-between text-white/80 font-mono-tech text-xs">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="absolute inset-0 h-full w-full object-contain bg-slate-100 transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/25 to-slate-950/45" />
+                <div className="relative z-10 flex items-center justify-between text-white/90 font-mono-tech text-xs">
                   <span>{project.category}</span>
                   <span>{project.year}</span>
                 </div>
-                <div className="text-white">
+                <div className="relative z-10 text-white">
                   <h3 className="font-display text-2xl sm:text-3xl font-bold">
                     {project.title}
                   </h3>

@@ -3,12 +3,19 @@ import { Menu, X, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { analyticsService } from '../../services/analytics.service';
 
-const NAV_LINKS = [
-  { label: 'Services', href: '#services' },
-  { label: 'Solutions', href: '#projects' },
-  { label: 'Process', href: '#process' },
-  { label: 'Work', href: '#testimonials' },
-  { label: 'About', href: '#intro' },
+interface NavLinkItem {
+  label: string;
+  href: string;
+  hasDropdown?: boolean;
+  dropdownItems?: Array<{ label: string; href: string; description: string }>;
+}
+
+const NAV_LINKS: NavLinkItem[] = [
+  { label: 'Home', href: '/#hero' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Work', href: '/#work' },
+  { label: 'Process', href: '/#process' },
+  { label: 'About', href: '/#hero' },
 ];
 
 export function Navigation() {
@@ -43,6 +50,26 @@ export function Navigation() {
     };
   }, []);
 
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+    closeMobile = false
+  ) => {
+    const hashIndex = href.indexOf('#');
+    if (hashIndex !== -1) {
+      const id = href.slice(hashIndex + 1);
+      const target = document.getElementById(id);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        window.history.replaceState(null, '', `#${id}`);
+      }
+    }
+    if (closeMobile) {
+      setMenuOpen(false);
+    }
+  };
+
   return (
     <header className="fixed top-4 inset-x-0 z-50 px-4 sm:px-6 pointer-events-none">
       <div
@@ -55,7 +82,8 @@ export function Navigation() {
         <div className="flex items-center justify-between px-4 sm:px-6 py-2.5">
           {/* Left: Original Logo & Brand */}
           <a
-            href="#hero"
+            href="/#hero"
+            onClick={(e) => handleNavClick(e, '/#hero')}
             className="group flex items-center gap-2.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
             <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-full bg-gradient-to-tr from-[#1A2FFB] via-[#00C2FF] to-[#A855F7] p-[1.5px] shadow-sm transition-transform duration-300 group-hover:scale-105 shrink-0">
@@ -130,6 +158,7 @@ export function Navigation() {
                 <a
                   key={link.label}
                   href={link.href}
+                  onClick={(e) => handleNavClick(e, link.href)}
                   className="rounded-full px-3.5 py-1.5 text-sm font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-900/5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2FFB]"
                 >
                   {link.label}
@@ -141,16 +170,18 @@ export function Navigation() {
           {/* Right: Contact link + Primary Start a Project CTA */}
           <div className="hidden md:flex items-center gap-4">
             <a
-              href="#contact"
+              href="/#contact"
+              onClick={(e) => handleNavClick(e, '/#contact')}
               className="text-sm font-medium text-slate-600 hover:text-slate-950 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2FFB] rounded-full px-2 py-1"
             >
               Contact
             </a>
             <a
-              href="#contact"
-              onClick={() =>
-                analyticsService.track('ConsultationClick', { source: 'navbar' })
-              }
+              href="/#contact"
+              onClick={(e) => {
+                handleNavClick(e, '/#contact');
+                analyticsService.track('ConsultationClick', { source: 'navbar' });
+              }}
               className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 hover:bg-blue-700 px-5 py-2 text-sm font-semibold text-white shadow-sm shadow-blue-600/25 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:shadow-blue-600/30 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
             >
               <span>Start a Project</span>
@@ -188,7 +219,7 @@ export function Navigation() {
                 <a
                   key={link.label}
                   href={link.href}
-                  onClick={() => setMenuOpen(false)}
+                  onClick={(e) => handleNavClick(e, link.href, true)}
                   className="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-base font-medium text-slate-700 hover:bg-slate-900/5 hover:text-slate-950 transition-colors"
                 >
                   <span>{link.label}</span>
@@ -199,16 +230,16 @@ export function Navigation() {
 
             <div className="mt-4 pt-4 border-t border-slate-200/80 flex flex-col gap-2">
               <a
-                href="#contact"
-                onClick={() => setMenuOpen(false)}
+                href="/#contact"
+                onClick={(e) => handleNavClick(e, '/#contact', true)}
                 className="w-full rounded-xl py-2.5 text-center text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors"
               >
                 Contact
               </a>
               <a
-                href="#contact"
-                onClick={() => {
-                  setMenuOpen(false);
+                href="/#contact"
+                onClick={(e) => {
+                  handleNavClick(e, '/#contact', true);
                   analyticsService.track('ConsultationClick', { source: 'mobile_navbar' });
                 }}
                 className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#1A2FFB] hover:bg-[#1425CC] py-3 text-sm font-semibold text-white shadow-sm transition-transform active:scale-[0.98]"

@@ -15,6 +15,7 @@ export interface ServiceItem {
   ctaLabel: string;
   shape: 'torus' | 'cube' | 'octahedron' | 'capsule' | 'icosahedron' | 'knot';
   accent: 'blue' | 'ceramic' | 'silver' | 'dark';
+  image?: string;
 }
 
 export const servicesConfig: ServiceItem[] = [
@@ -28,6 +29,7 @@ export const servicesConfig: ServiceItem[] = [
     ctaLabel: 'Request Website',
     shape: 'torus',
     accent: 'blue',
+    image: '/services/web-dev.jpg',
   },
   {
     id: 'ecommerce',
@@ -39,6 +41,7 @@ export const servicesConfig: ServiceItem[] = [
     ctaLabel: 'Launch Store',
     shape: 'cube',
     accent: 'ceramic',
+    image: '/services/ecommerce.jpg',
   },
   {
     id: 'custom-software',
@@ -50,6 +53,7 @@ export const servicesConfig: ServiceItem[] = [
     ctaLabel: 'Build Software',
     shape: 'octahedron',
     accent: 'dark',
+    image: '/services/custom-software.jpg',
   },
   {
     id: 'mobile-app',
@@ -61,6 +65,7 @@ export const servicesConfig: ServiceItem[] = [
     ctaLabel: 'Create Mobile App',
     shape: 'capsule',
     accent: 'silver',
+    image: '/services/mobile-app.jpg',
   },
   {
     id: 'ai-automation',
@@ -72,6 +77,7 @@ export const servicesConfig: ServiceItem[] = [
     ctaLabel: 'Automate with AI',
     shape: 'icosahedron',
     accent: 'blue',
+    image: '/services/ai-automation.jpg',
   },
   {
     id: 'ui-ux-design',
@@ -83,5 +89,6 @@ export const servicesConfig: ServiceItem[] = [
     ctaLabel: 'Design Product',
     shape: 'knot',
     accent: 'ceramic',
+    image: '/services/ui-ux.jpg',
   },
 ];

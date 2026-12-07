@@ -1,15 +1,17 @@
 export const siteConfig = {
-  brandName: 'savin.',
-  domain: 'https://savinudana.me',
-  whatsappNumber: '94770000000', // Configurable placeholder: replace with verified WhatsApp number
+  brandName: 'KodeFlow',
+  domain: 'https://kodeflow.lk',
+  whatsappNumber: '94705390664',
   whatsappDefaultMessage:
-    'Hi Savin, I visited your services page and would like to discuss a project.',
+    'Hi KodeFlow, I visited your website and would like to discuss a project.',
   bookingUrl: '#contact', // Configurable placeholder: replace with Calendly/Cal.com URL if desired
-  email: 'hello@savinudana.me',
+  email: 'info.kodeflowd@gmail.com',
   socials: {
-    linkedin: 'https://linkedin.com/in/savinudana',
-    github: 'https://github.com/savinudana',
-    instagram: 'https://instagram.com/savinudana',
+    linkedin: 'https://www.linkedin.com/in/dilan-avishka/',
+    github: 'https://github.com/dilanax',
+    facebook: 'https://www.facebook.com/kodeflow.lk/',
+    instagram: 'https://www.instagram.com/kodeflowd/',
+    youtube: 'https://www.youtube.com/@KodeFlowSoftwareSolutions',
   },
   navLinks: [
     { label: 'Home', href: '#hero' },

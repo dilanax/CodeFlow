@@ -40,9 +40,10 @@ export function HeroSection() {
           <div className="mt-7 flex flex-wrap items-center gap-3.5">
             <MagneticButton
               href="#contact"
-              onClick={() =>
-                analyticsService.track('ConsultationClick', { source: 'hero_primary' })
-              }
+              onClick={() => {
+                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                analyticsService.track('ConsultationClick', { source: 'hero_primary' });
+              }}
               className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#1A2FFB] hover:bg-[#1425CC] text-white px-7 py-3.5 text-sm font-semibold shadow-md shadow-[#1A2FFB]/25 transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2FFB] focus-visible:ring-offset-2"
             >
               <span>Start a Project</span>
@@ -51,6 +52,10 @@ export function HeroSection() {
 
             <a
               href="#services"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('services')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
               className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white/90 hover:bg-slate-50 text-slate-900 px-6 py-3.5 text-sm font-semibold shadow-sm transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2FFB] focus-visible:ring-offset-2"
             >
               <Compass className="w-4 h-4 text-[#1A2FFB]" />

@@ -6,6 +6,7 @@ import { Footer } from '../components/layout/Footer';
 import { HeroSection } from '../components/sections/HeroSection';
 import { IntroSection } from '../components/sections/IntroSection';
 import { ServicesSection } from '../components/sections/ServicesSection';
+import { SoftwareSolutionsSection } from '../components/sections/SoftwareSolutionsSection';
 import { ProjectShowcase } from '../components/sections/ProjectShowcase';
 import { ProcessTimeline } from '../components/sections/ProcessTimeline';
 import { Testimonials } from '../components/sections/Testimonials';
@@ -53,6 +54,7 @@ export function ServicesPage() {
         <HeroSection />
         <IntroSection />
         <ServicesSection onSelectService={setSelectedService} />
+        <SoftwareSolutionsSection />
         <ProjectShowcase />
         <ProcessTimeline />
         <Testimonials />

@@ -5,9 +5,8 @@ export function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/services" element={<ServicesPage />} />
-        <Route path="/" element={<Navigate to="/services" replace />} />
-        <Route path="*" element={<Navigate to="/services" replace />} />
+        <Route path="/" element={<ServicesPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );
