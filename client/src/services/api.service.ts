@@ -29,7 +29,8 @@ class FetchLeadApiClient implements ILeadApiClient {
   async submitServiceRequest(
     payload: ServiceRequestPayload
   ): Promise<ServiceRequestResponse> {
-    const response = await fetch('/api/service-requests', {
+    const baseUrl = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+    const response = await fetch(`${baseUrl}/api/service-requests`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
