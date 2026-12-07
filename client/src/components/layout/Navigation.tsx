@@ -1,145 +1,225 @@
-import { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { Menu, X, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { siteConfig } from '../../config/site.config';
-import { MagneticButton } from '../ui/MagneticButton';
 import { analyticsService } from '../../services/analytics.service';
+
+const NAV_LINKS = [
+  { label: 'Services', href: '#services' },
+  { label: 'Solutions', href: '#projects' },
+  { label: 'Process', href: '#process' },
+  { label: 'Work', href: '#testimonials' },
+  { label: 'About', href: '#intro' },
+];
 
 export function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [resourcesOpen, setResourcesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 16);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setResourcesOpen(false);
+      }
+    };
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setResourcesOpen(false);
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, []);
+
   return (
-    <>
-      <header
-        className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
+    <header className="fixed top-4 inset-x-0 z-50 px-4 sm:px-6 pointer-events-none">
+      <div
+        className={`pointer-events-auto mx-auto max-w-6xl rounded-full backdrop-blur-md transition-all duration-300 ${
           scrolled
-            ? 'bg-white/80 backdrop-blur-xl border-b border-[var(--border)]/70 shadow-[0_8px_30px_rgba(26,47,251,0.06)] py-3'
-            : 'bg-white/40 backdrop-blur-md border-b border-white/40 py-4'
+            ? 'bg-white/85 border border-slate-200/90 shadow-md shadow-slate-900/5'
+            : 'bg-white/75 border border-slate-200/80 shadow-sm'
         }`}
       >
-        <div className="container-studio flex items-center justify-between gap-4">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-2.5">
+          {/* Left: Original Logo & Brand */}
           <a
             href="#hero"
-            className="group flex items-center gap-3 focus:outline-none"
+            className="group flex items-center gap-2.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
-            <div className="relative h-12 w-12 sm:h-14 sm:w-14 rounded-xl bg-gradient-to-tr from-[#1A2FFB] via-[#00C2FF] to-[#A855F7] p-[1.5px] shadow-sm transition-transform duration-300 group-hover:scale-105">
-              <div className="h-full w-full rounded-[10px] bg-white overflow-hidden flex items-center justify-center">
+            <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-full bg-gradient-to-tr from-[#1A2FFB] via-[#00C2FF] to-[#A855F7] p-[1.5px] shadow-sm transition-transform duration-300 group-hover:scale-105 shrink-0">
+              <div className="h-full w-full rounded-full bg-white overflow-hidden flex items-center justify-center">
                 <img
-                  src="/logo.jpg"
-                  alt={siteConfig.brandName}
-                  className="h-full w-full object-cover object-center scale-[1.65]"
+                  src="/logo.webp"
+                  alt="KodeFlow"
+                  className="h-full w-full object-cover object-center scale-[1.55]"
                 />
               </div>
             </div>
-            <div className="flex flex-col">
-              <span className="font-display text-xl font-bold tracking-tight text-[var(--text-primary)] leading-none">
-                {siteConfig.brandName}
-              </span>
-              <span className="hidden sm:block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[var(--text-secondary)] mt-1">
-                Software Solutions
-              </span>
-            </div>
+            <span className="font-display text-lg sm:text-xl font-bold tracking-tight text-slate-900">
+              KodeFlow
+            </span>
           </a>
 
-          <nav
-            className="hidden md:flex items-center gap-1 rounded-full bg-white/75 backdrop-blur-md border border-[var(--border)]/80 px-2 py-1.5 shadow-sm"
-            aria-label="Primary"
-          >
-            {siteConfig.navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="px-4 py-1.5 rounded-full text-sm font-medium text-[var(--text-secondary)] hover:text-[#1A2FFB] hover:bg-[#1A2FFB]/8 transition-all"
-              >
-                {link.label}
-              </a>
-            ))}
+          {/* Center: Minimal Navigation Links */}
+          <nav className="hidden md:flex items-center gap-1" aria-label="Primary">
+            {NAV_LINKS.map((link) =>
+              link.hasDropdown ? (
+                <div
+                  key={link.label}
+                  ref={dropdownRef}
+                  className="relative"
+                  onMouseEnter={() => setResourcesOpen(true)}
+                  onMouseLeave={() => setResourcesOpen(false)}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={resourcesOpen}
+                    aria-haspopup="true"
+                    onClick={() => setResourcesOpen((prev) => !prev)}
+                    className="inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-sm font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-900/5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2FFB]"
+                  >
+                    <span>{link.label}</span>
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                        resourcesOpen ? 'rotate-180 text-[#1A2FFB]' : ''
+                      }`}
+                    />
+                  </button>
+
+                  <AnimatePresence>
+                    {resourcesOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                        transition={{ duration: 0.16, ease: 'easeOut' }}
+                        className="absolute left-0 top-full mt-2 w-64 rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/80 p-2 shadow-[0_16px_40px_rgba(15,23,42,0.12)]"
+                      >
+                        {link.dropdownItems?.map((item) => (
+                          <a
+                            key={item.label}
+                            href={item.href}
+                            onClick={() => setResourcesOpen(false)}
+                            className="block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-slate-100/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2FFB]"
+                          >
+                            <div className="text-sm font-semibold text-slate-900">
+                              {item.label}
+                            </div>
+                            <div className="text-xs text-slate-500 mt-0.5">
+                              {item.description}
+                            </div>
+                          </a>
+                        ))}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              ) : (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  className="rounded-full px-3.5 py-1.5 text-sm font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-900/5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2FFB]"
+                >
+                  {link.label}
+                </a>
+              )
+            )}
           </nav>
 
-          <div className="flex items-center gap-3">
-            <MagneticButton
+          {/* Right: Contact link + Primary Start a Project CTA */}
+          <div className="hidden md:flex items-center gap-4">
+            <a
+              href="#contact"
+              className="text-sm font-medium text-slate-600 hover:text-slate-950 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2FFB] rounded-full px-2 py-1"
+            >
+              Contact
+            </a>
+            <a
               href="#contact"
               onClick={() =>
                 analyticsService.track('ConsultationClick', { source: 'navbar' })
               }
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#1A2FFB] via-[#2563EB] to-[#7C3AED] hover:opacity-95 text-white px-5 py-2.5 text-sm font-semibold shadow-md shadow-[#1A2FFB]/20 transition-all"
+              className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 hover:bg-blue-700 px-5 py-2 text-sm font-semibold text-white shadow-sm shadow-blue-600/25 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:shadow-blue-600/30 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
             >
-              <span>Let&apos;s Talk</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </MagneticButton>
-
-            <button
-              type="button"
-              onClick={() => setMenuOpen(true)}
-              aria-label="Open navigation menu"
-              className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-[var(--border)] bg-white/90 text-[var(--text-primary)] shadow-sm"
-            >
-              <Menu className="w-5 h-5" />
-            </button>
+              <span>Start a Project</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
           </div>
-        </div>
-      </header>
 
+          {/* Mobile Hamburger Button */}
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-drawer"
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200/80 bg-white/80 text-slate-900 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2FFB]"
+          >
+            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Glassmorphism Dropdown Drawer */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-50 bg-[var(--surface-dark)] text-white flex flex-col justify-between p-6"
+            id="mobile-nav-drawer"
+            initial={{ opacity: 0, y: -10, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.98 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+            className="pointer-events-auto md:hidden mx-auto mt-2.5 max-w-6xl rounded-2xl bg-white/90 backdrop-blur-xl border border-slate-200/80 p-4 shadow-[0_20px_48px_rgba(15,23,42,0.14)]"
           >
-            <div className="flex items-center justify-between">
-              <span className="flex items-center gap-3 font-display text-2xl font-bold">
-                <span className="h-12 w-12 rounded-xl bg-white overflow-hidden flex items-center justify-center">
-                  <img
-                    src="/logo.jpg"
-                    alt={siteConfig.brandName}
-                    className="h-full w-full object-cover object-center scale-[1.65]"
-                  />
-                </span>
-                <span>{siteConfig.brandName}</span>
-              </span>
-              <button
-                type="button"
-                onClick={() => setMenuOpen(false)}
-                aria-label="Close navigation menu"
-                className="w-11 h-11 rounded-full border border-white/20 flex items-center justify-center"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <nav className="flex flex-col gap-4" aria-label="Mobile">
-              {siteConfig.navLinks.map((link, idx) => (
-                <motion.a
-                  key={link.href}
+            <nav className="flex flex-col gap-1" aria-label="Mobile">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.label}
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  initial={{ y: 24, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{ delay: 0.06 * idx, duration: 0.35 }}
-                  className="font-display text-4xl font-semibold tracking-tight hover:text-[var(--accent-lime)] transition-colors"
+                  className="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-base font-medium text-slate-700 hover:bg-slate-900/5 hover:text-slate-950 transition-colors"
                 >
-                  {link.label}
-                </motion.a>
+                  <span>{link.label}</span>
+                  {link.hasDropdown && <ChevronDown className="h-4 w-4 text-slate-400" />}
+                </a>
               ))}
             </nav>
 
-            <div className="pt-6 border-t border-white/15 flex items-center justify-between text-xs font-mono-tech text-white/60">
-              <span>{siteConfig.email}</span>
-              <span>DIGITAL STUDIO</span>
+            <div className="mt-4 pt-4 border-t border-slate-200/80 flex flex-col gap-2">
+              <a
+                href="#contact"
+                onClick={() => setMenuOpen(false)}
+                className="w-full rounded-xl py-2.5 text-center text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors"
+              >
+                Contact
+              </a>
+              <a
+                href="#contact"
+                onClick={() => {
+                  setMenuOpen(false);
+                  analyticsService.track('ConsultationClick', { source: 'mobile_navbar' });
+                }}
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#1A2FFB] hover:bg-[#1425CC] py-3 text-sm font-semibold text-white shadow-sm transition-transform active:scale-[0.98]"
+              >
+                <span>Start a Project</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </header>
   );
 }

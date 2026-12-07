@@ -49,7 +49,7 @@ export function HeroScene() {
         <Canvas
           shadows
           dpr={[1, 1.75]}
-          camera={{ position: [0, 0, 5.4], fov: 42 }}
+          camera={{ position: [0, 0, 6.5], fov: 42 }}
           gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         >
           <ambientLight intensity={0.65} />
