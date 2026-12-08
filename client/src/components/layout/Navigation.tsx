@@ -102,7 +102,7 @@ export function Navigation() {
                 />
               </div>
             </div>
-            <span className="font-display text-lg sm:text-xl font-bold tracking-tight text-slate-900">
+            <span className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
               KodeFlow
             </span>
           </a>
@@ -167,7 +167,7 @@ export function Navigation() {
                   href={link.href}
                   onMouseEnter={() => scrollToSection(link.href)}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className="rounded-full px-3.5 py-1.5 text-sm font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-900/5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2FFB]"
+                  className="rounded-full px-3.5 py-1.5 text-[15px] font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-900/5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2FFB]"
                 >
                   {link.label}
                 </a>
@@ -181,7 +181,7 @@ export function Navigation() {
               href="/#contact"
               onMouseEnter={() => scrollToSection('/#contact')}
               onClick={(e) => handleNavClick(e, '/#contact')}
-              className="text-sm font-medium text-slate-600 hover:text-slate-950 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2FFB] rounded-full px-2 py-1"
+              className="text-[15px] font-semibold text-slate-700 hover:text-slate-950 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2FFB] rounded-full px-2 py-1"
             >
               Contact
             </a>
