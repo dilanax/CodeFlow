@@ -12,7 +12,7 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen lg:h-dvh pt-24 pb-12 lg:pt-20 lg:pb-8 flex items-center overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-100/70"
+      className="relative min-h-screen lg:h-dvh pt-28 pb-12 lg:pt-28 lg:pb-10 flex items-center overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-100/70"
     >
       {/* Subtle ambient light blobs */}
       <div
