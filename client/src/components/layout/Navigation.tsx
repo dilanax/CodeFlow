@@ -50,20 +50,27 @@ export function Navigation() {
     };
   }, []);
 
-  const handleNavClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    href: string,
-    closeMobile = false
-  ) => {
+  const scrollToSection = (href: string) => {
     const hashIndex = href.indexOf('#');
     if (hashIndex !== -1) {
       const id = href.slice(hashIndex + 1);
       const target = document.getElementById(id);
       if (target) {
-        e.preventDefault();
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         window.history.replaceState(null, '', `#${id}`);
+        return true;
       }
+    }
+    return false;
+  };
+
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+    closeMobile = false
+  ) => {
+    if (scrollToSection(href)) {
+      e.preventDefault();
     }
     if (closeMobile) {
       setMenuOpen(false);
@@ -158,6 +165,7 @@ export function Navigation() {
                 <a
                   key={link.label}
                   href={link.href}
+                  onMouseEnter={() => scrollToSection(link.href)}
                   onClick={(e) => handleNavClick(e, link.href)}
                   className="rounded-full px-3.5 py-1.5 text-sm font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-900/5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2FFB]"
                 >
@@ -171,6 +179,7 @@ export function Navigation() {
           <div className="hidden md:flex items-center gap-4">
             <a
               href="/#contact"
+              onMouseEnter={() => scrollToSection('/#contact')}
               onClick={(e) => handleNavClick(e, '/#contact')}
               className="text-sm font-medium text-slate-600 hover:text-slate-950 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2FFB] rounded-full px-2 py-1"
             >
