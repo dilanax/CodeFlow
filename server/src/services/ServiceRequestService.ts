@@ -22,8 +22,8 @@ export class ServiceRequestService {
     const transporter = createTransporter();
     const to = process.env.EMAIL_TO || process.env.EMAIL_USER;
     if (transporter && to) {
-      try {
-        await transporter.sendMail({
+      transporter
+        .sendMail({
           from: `"KodeFlow Website" <${process.env.EMAIL_USER}>`,
           to,
           replyTo: payload.email || undefined,
@@ -36,10 +36,10 @@ export class ServiceRequestService {
             `Budget: ${payload.estimatedBudget || 'N/A'}`,
             `Requirements:\n${payload.projectRequirements}`,
           ].join('\n'),
+        })
+        .catch((err) => {
+          console.error('[Email] Failed to send notification:', err);
         });
-      } catch (err) {
-        console.error('[Email] Failed to send notification:', err);
-      }
     }
 
     return saved;
