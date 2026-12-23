@@ -1,6 +1,6 @@
 export const siteConfig = {
   brandName: 'KodeFlow',
-  domain: 'https://kodeflow.lk',
+  domain: 'https://kodeflow-three.vercel.app',
   whatsappNumber: '94705390664',
   whatsappDefaultMessage:
     'Hi KodeFlow, I visited your website and would like to discuss a project.',

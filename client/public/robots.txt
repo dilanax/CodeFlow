@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kodeflow.lk/sitemap.xml
+Sitemap: https://kodeflow-three.vercel.app/sitemap.xml
