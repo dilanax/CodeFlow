@@ -44,7 +44,7 @@ export function HeroSection() {
                 document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 analyticsService.track('ConsultationClick', { source: 'hero_primary' });
               }}
-              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#1A2FFB] hover:bg-[#1425CC] text-white px-7 py-3.5 text-sm font-semibold shadow-md shadow-[#1A2FFB]/25 transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2FFB] focus-visible:ring-offset-2"
+              className="animate-float-btn inline-flex items-center justify-center gap-2.5 rounded-full bg-[#1A2FFB] hover:bg-[#1425CC] text-white px-7 py-3.5 text-sm font-semibold shadow-md shadow-[#1A2FFB]/25 transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2FFB] focus-visible:ring-offset-2"
             >
               <span>Start a Project</span>
               <ArrowRight className="w-4 h-4" />

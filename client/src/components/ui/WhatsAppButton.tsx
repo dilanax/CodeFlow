@@ -29,7 +29,7 @@ export function WhatsAppButton({
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => analyticsService.track('WhatsAppClick', { source })}
-      className={`inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-semibold transition-all duration-200 ${baseStyles} ${className}`}
+      className={`animate-float-btn inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-semibold transition-all duration-200 ${baseStyles} ${className}`}
     >
       <MessageCircle className="w-4 h-4 shrink-0" />
       <span>{label}</span>

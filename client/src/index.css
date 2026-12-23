@@ -76,6 +76,21 @@
   padding-inline: clamp(1.25rem, 4vw, 3.5rem);
 }
 
+@keyframes float-btn {
+  0%, 100% {
+    transform: translateY(0);
+    box-shadow: 0 6px 18px rgba(26, 47, 251, 0.25);
+  }
+  50% {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 28px rgba(26, 47, 251, 0.42);
+  }
+}
+
+.animate-float-btn {
+  animation: float-btn 2.4s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
